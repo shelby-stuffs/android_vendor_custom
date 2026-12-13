@@ -1,4 +1,8 @@
-CUSTOM_BUILD_DATE := $(shell date -u +%Y%m%d-%H%M)
+ifeq ($(CUSTOM_VERSION_APPEND_TIME_OF_DAY),true)
+    CUSTOM_BUILD_DATE := $(shell date -u +%Y%m%d_%H%M%S)
+else
+    CUSTOM_BUILD_DATE := $(shell date -u +%Y%m%d)
+endif
 
 CUSTOM_PLATFORM_VERSION := 17.2
 
